@@ -3,18 +3,33 @@
 Launcher homebrew para **PS4** escrito em **C** (SDL2 + OpenOrbis Toolchain).
 Mostra todos os jogos e apps instalados com capas, e você abre qualquer um direto pelo controle.
 
-![preview](preview.png)
+![Tela inicial](docs/screenshots/inicio.png)
 
-> Prévia gerada no PC com ícones de exemplo.
+| Biblioteca | Interface Studio |
+|---|---|
+| ![Biblioteca](docs/screenshots/biblioteca.png) | ![Interface Studio](docs/screenshots/interface-studio.png) |
+
+> Telas da v3.07 geradas pelo simulador no PC, com jogos e ícones de exemplo.
 
 ## Destaques
 
-- **4 interfaces (skins)**: Vision, Classic, Retro e Glass, cada uma com cor de destaque, intensidade de animação e tamanho das capas configuráveis
+- **4 interfaces (skins)**: Vision, Clássico, Retrô 2000 e Vision Glass, cada uma com cor de destaque, nível de movimento e tamanho das capas configuráveis no **Interface Studio**
 - **Fundos animados** e efeitos (`fx.c`)
 - **Biblioteca** com os apps de `/user/app`, nome e versão lidos do `param.sfo` e ícones carregados aos poucos
-- Telas de **Gerenciador PKG**, **DLC Manager**, **Updates Manager** e **Storage Manager**
+- Tela inicial com destaque do jogo, **Continue jogando** e visão geral (apps, espaço livre, status do GoldHEN)
+- Telas de **PKG Manager**, **DLC Manager**, **Updates Manager** e **Storage Manager**
 - **Configurações salvas** em `/data/JSLauncher`
 - **Simulador no PC** (`tools/platform_host.c`): roda a interface com SDL2 usando o teclado como controle
+
+## Rodando o simulador no PC (Linux/WSL)
+
+```
+gcc -O2 -o jsl $(ls src/*.c | grep -v platform_ps4) tools/platform_host.c -Isrc \
+    $(sdl2-config --cflags --libs) $(pkg-config --cflags --libs freetype2) -lm
+./jsl
+```
+
+Os apps são lidos de `./fake/user/app` (mesma estrutura do PS4). Setas navegam, Enter seleciona, Esc volta, Q/E trocam de tela.
 
 ## Requisitos
 
